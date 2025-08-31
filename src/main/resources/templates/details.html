@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Shop</title>
+    <link rel="stylesheet" type="text/css" href="/css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .shop-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem auto;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: #f0f8ff;
+            transform: scale(1.01);
+            transition: all 0.2s ease;
+        }
+
+        .table thead {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-primary {
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-bar {
+            max-width: 400px;
+            margin: 1.5rem auto;
+        }
+
+        footer {
+            background-color: black;
+            color: white;
+            text-align: center;
+            margin-top: 6rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-indigo-900 to-purple-900 min-h-screen font-sans">
+<header th:replace="header :: header"></header>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h4 class="mb-0">Edit Product</h4>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{'/admin/editProd'}" method="post">
+                        <input type="hidden" name="productId" th:value="${prodDetails.id}">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Name:</label>
+                            <input type="text" class="form-control" id="name" name="name" th:value="${prodDetails.name}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="price" class="form-label">Price:</label>
+                            <input type="number" step="0.01" class="form-control" id="price" name="price" th:value="${prodDetails.price}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="quantity" class="form-label">Quantity:</label>
+                            <input type="number" class="form-control" id="quantity" name="quantity" th:value="${prodDetails.quantity}" required>
+                        </div>
+                        <button sec:authorize="hasRole('ADMIN')" name="action" value="save" type="submit" class="btn btn-success">Save</button>
+                        <button sec:authorize="hasRole('ADMIN')" name="action" value="delete" type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:insert="footer :: footer"></footer>
+</body>
+<script type="text/javascript" src="/js/bootstrap.bundle.js"></script>
+</html>

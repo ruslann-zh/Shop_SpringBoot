@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Shop</title>
+    <link rel="stylesheet" type="text/css" href="/css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .shop-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem auto;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: #f0f8ff;
+            transform: scale(1.01);
+            transition: all 0.2s ease;
+        }
+
+        .table thead {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-primary {
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-bar {
+            max-width: 400px;
+            margin: 1.5rem auto;
+        }
+
+        footer {
+            background-color: black;
+            color: white;
+            text-align: center;
+            margin-top: 6rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+<header th:replace="header :: header"></header>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="shop-container">
+                <h2 class="text-center fw-bold">Welcome to MY SHOP</h2>
+                <p class="text-center opacity-75">Electronic devices with high quality and service</p>
+            </div>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <div class="col" th:each="tovar : ${products}">
+                    <div class="card text-center">
+                        <input type="hidden" th:value="${tovar.id}" name="productId">
+                        <a class="btn card-header justify-content-center align-items-center" style="font-size: 22px" th:text="${tovar.name}"></a>
+                        <div class="card-body">
+                            <h3 class="card-title" style="color: purple" th:text="'$' + ${tovar.price}"></h3>
+                            <div>
+                                <input type="hidden" name="productId" th:value="${tovar.id}">
+                                <a sec:authorize="hasRole('ADMIN')" type="submit" class="btn btn-primary flex-grow-1" th:href="@{'/details/' + ${tovar.id}}">Edit</a>
+                                <a sec:authorize="hasRole('USER')" type="submit" class="btn btn-primary flex-grow-1" th:href="@{'/details/' + ${tovar.id}}">Buy now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:insert="footer :: footer"></footer>
+</body>
+<script type="text/javascript" src="/js/bootstrap.bundle.js"></script>
+</html>
